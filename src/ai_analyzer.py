@@ -6,11 +6,11 @@ from typing import List
 
 from .patterns.base import Finding, Severity, Category
 
-MIMO_API_BASE = "https://api.xiaomimimo.com/v1"
+MIMO_API_BASE = os.environ.get("MIMO_API_BASE", "http://localhost:20128/v1")
 
 
 def get_api_key() -> str | None:
-    return os.environ.get("MIMO_API_KEY")
+    return os.environ.get("MIMO_API_KEY") or os.environ.get("ROUTER_API_KEY")
 
 
 def ai_analyze_contract(file_content: str, existing_findings: List[Finding]) -> str | None:
@@ -51,7 +51,7 @@ Format as a concise markdown report."""
                     "Content-Type": "application/json",
                 },
                 json={
-                    "model": "MiMo-v2.5",
+                    "model": "xmtp/mimo-v2.5-pro",
                     "messages": [
                         {"role": "system", "content": "You are a Solidity gas optimization expert."},
                         {"role": "user", "content": prompt},

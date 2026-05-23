@@ -29,7 +29,7 @@ def main():
 @click.option("--output", "-o", type=click.Path(), default=None, help="Output file path")
 @click.option("--severity", "-s", type=str, default=None,
               help="Filter by severity: high,medium,low (comma-separated)")
-@click.option("--ai", is_flag=True, help="Enable AI-powered deep analysis (requires MIMO_API_KEY)")
+@click.option("--ai", is_flag=True, help="Enable AI-powered deep analysis (requires MIMO_API_KEY or ROUTER_API_KEY)")
 def scan(path, recursive, fmt, output, severity, ai):
     """Scan Solidity files for gas optimization opportunities."""
     target = Path(path)
@@ -58,7 +58,7 @@ def scan(path, recursive, fmt, output, severity, ai):
     if ai:
         api_key = get_api_key()
         if not api_key:
-            click.echo("Warning: MIMO_API_KEY not set. Skipping AI analysis.", err=True)
+            click.echo("Warning: MIMO_API_KEY or ROUTER_API_KEY not set. Skipping AI analysis.", err=True)
         else:
             click.echo("Running AI analysis...")
             for result in report.results:
